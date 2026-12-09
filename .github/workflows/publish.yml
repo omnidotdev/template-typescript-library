@@ -24,13 +24,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      # The template itself is private; libraries made from it are not, and
+      # publish preview builds as soon as they flip `private` off
+      - name: Check package visibility
+        id: package
+        run: echo "private=$(jq -r '.private // false' package.json)" >> "$GITHUB_OUTPUT"
       - uses: oven-sh/setup-bun@v2
+        if: steps.package.outputs.private != 'true'
         with:
           # pin Bun so the toolchain does not drift with floating latest
           bun-version-file: package.json
       - name: Install dependencies
+        if: steps.package.outputs.private != 'true'
         run: bun i
       - name: Build package
+        if: steps.package.outputs.private != 'true'
         run: bun run build
       - name: Publish package
+        if: steps.package.outputs.private != 'true'
         run: bunx pkg-pr-new publish '.'
