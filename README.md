@@ -11,6 +11,7 @@ This is a template repository for a TypeScript library for Omni projects.
   - Hot reloading during development with watch mode
   - Code quality with [Biome](https://biomejs.dev) for linting and formatting
   - Git hooks with [Husky](https://typicode.github.io/husky)
+  - Spell check with [typos](https://github.com/crate-ci/typos) in CI and Git hooks
   - TypeScript strict mode with comprehensive type safety
   - [Knip](https://knip.dev) for unused dependency detection
   - Automated updates with [Renovate](https://docs.renovatebot.com)
